@@ -103,28 +103,24 @@ to `main` (and manually): it installs with `npm ci`, verifies translations, buil
 `actions/deploy-pages`. Permissions are scoped to `contents: read`, `pages: write` and
 `id-token: write`; concurrent deployments are serialized. No secrets are required.
 
-This repository has a local initial commit and **no remote configured**; creating and
-pushing the repository is left to the owner:
+The site is published at **https://agustin-gigena.github.io/clavely-web/** from `main`
+by the workflow above. The repository's Pages source is set to **GitHub Actions**.
 
-1. Create an empty **public** repository named `Agustin-Gigena/clavely-web` (no README,
-   no license, no `.gitignore`, to avoid merge conflicts). GitHub Pages free plans
-   require a public repository.
-2. Add the remote and push:
-   ```sh
-   git remote add origin https://github.com/Agustin-Gigena/clavely-web.git
-   git push -u origin main
-   ```
-   Or, with the GitHub CLI: `gh repo create Agustin-Gigena/clavely-web --public --source=. --remote=origin --push`
-3. In the repository: **Settings → Pages → Build and deployment → Source = GitHub Actions**.
-4. Pushing to `main` (or **Actions → Deploy to GitHub Pages → Run workflow**) builds and
-   deploys. The site will be at `https://agustin-gigena.github.io/clavely-web/`.
-5. **Custom domain:** optionally add a `CNAME` file to `public/` containing the bare
+For a fresh fork or mirror:
+
+1. Create an empty public repository (or fork this one) and push `main`.
+2. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
+3. Push to `main` (or run **Actions → Deploy to GitHub Pages → Run workflow**) to build
+   and deploy.
+
+**Custom domain:** optionally add a `CNAME` file to `public/` containing the bare
    domain (e.g. `clavely.example`), configure DNS as described in GitHub's Pages docs,
    set the same domain under **Settings → Pages → Custom domain**, and enable
    **Enforce HTTPS**. Then update the absolute URLs listed in the SEO section above.
-6. If Pages is served from a branch instead of Actions, do **not** point it at `main`
-   directly: the committed source needs a build. Either keep the Actions source or
-   publish `dist/` with your own workflow.
+
+If Pages is served from a branch instead of Actions, do **not** point it at `main`
+directly: the committed source needs a build. Either keep the Actions source or
+publish `dist/` with your own workflow.
 
 The first deployment may take a minute. `public/og.png` must exist before pushing; it is
 committed and can be regenerated with `npm run og`.
