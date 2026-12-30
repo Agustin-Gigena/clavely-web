@@ -5,7 +5,7 @@
  *   npm run build && npm run screenshots
  *
  * - Starts `vite preview` on 127.0.0.1:4173 unless SITE_URL is provided
- *   (for example SITE_URL=https://agustin-gigena.github.io/clavely-web/).
+ *   (for example SITE_URL=https://clavely.agigena.com/).
  * - Checks the English/Spanish toggle, copy buttons, demo tabs, mobile nav,
  *   scroll reveal, anchors, images, fonts and same-origin-only requests.
  * - Writes screenshots to .screenshots/ (gitignored).

@@ -88,12 +88,13 @@ NOTICE.md                   Font, brand, screenshot and trademark attributions
 - The title, meta description, canonical URL, Open Graph, Twitter card, favicon and
   `robots.txt` / `sitemap.xml` are included. `og.png` is referenced with an absolute URL
   because social scrapers require one.
-- **Assumed URL:** everything uses `https://agustin-gigena.github.io/clavely-web/`.
-  This is the standard GitHub Pages URL for the repository `Agustin-Gigena/clavely-web`.
-  If you use a custom domain, a different account/org, or a different repository name,
-  update the absolute URLs in `index.html` (canonical, `og:url`, `og:image`,
-  `twitter:image`), `public/sitemap.xml`, `public/robots.txt`, and the default site URL
-  in this README. Search for `agustin-gigena.github.io`.
+- **Public URL:** everything uses `https://clavely.agigena.com/`. The repository's
+  GitHub Pages custom domain is `clavely.agigena.com`, and `public/CNAME` is shipped
+  with the build. DNS needs a `clavely` CNAME record pointing to
+  `agustin-gigena.github.io` (DNS only, not proxied). If the domain changes, update the
+  absolute URLs in `index.html` (canonical, `og:url`, `og:image`, `twitter:image`),
+  `public/sitemap.xml`, `public/robots.txt`, `public/CNAME`, and this README. Search for
+  `clavely.agigena.com`.
 
 ## Deployment (GitHub Pages)
 
@@ -103,7 +104,7 @@ to `main` (and manually): it installs with `npm ci`, verifies translations, buil
 `actions/deploy-pages`. Permissions are scoped to `contents: read`, `pages: write` and
 `id-token: write`; concurrent deployments are serialized. No secrets are required.
 
-The site is published at **https://agustin-gigena.github.io/clavely-web/** from `main`
+The site is published at **https://clavely.agigena.com/** from `main`
 by the workflow above. The repository's Pages source is set to **GitHub Actions**.
 
 For a fresh fork or mirror:
@@ -113,10 +114,12 @@ For a fresh fork or mirror:
 3. Push to `main` (or run **Actions → Deploy to GitHub Pages → Run workflow**) to build
    and deploy.
 
-**Custom domain:** optionally add a `CNAME` file to `public/` containing the bare
-   domain (e.g. `clavely.example`), configure DNS as described in GitHub's Pages docs,
-   set the same domain under **Settings → Pages → Custom domain**, and enable
-   **Enforce HTTPS**. Then update the absolute URLs listed in the SEO section above.
+**Custom domain:** `clavely.agigena.com` is configured in GitHub Pages and is shipped in
+`public/CNAME`. The DNS record at the domain provider is a `clavely` CNAME pointing to
+`agustin-gigena.github.io`, with the Cloudflare proxy off (DNS only). GitHub issues the
+HTTPS certificate after DNS resolves; then enable **Enforce HTTPS**. For another domain,
+update `public/CNAME`, DNS, the Pages setting, and the absolute URLs listed in the SEO
+section above.
 
 If Pages is served from a branch instead of Actions, do **not** point it at `main`
 directly: the committed source needs a build. Either keep the Actions source or
@@ -172,5 +175,5 @@ npm run screenshots   # browser checks + screenshots in .screenshots/
   are labelled as demo. Commands and security claims come from the clavely docs.
 - `npm run screenshots` and `npm run og` need a local Chromium/Chrome binary; CI does not
   run them.
-- The canonical/OG/sitemap URLs assume the GitHub Pages URL listed above and must be
-  updated for a custom domain or a different repository path.
+- The canonical/OG/sitemap URLs use the custom domain `https://clavely.agigena.com/` and
+  must be updated if the domain or repository path changes.
