@@ -116,10 +116,11 @@ For a fresh fork or mirror:
 
 **Custom domain:** `clavely.agigena.com` is configured in GitHub Pages and is shipped in
 `public/CNAME`. The DNS record at the domain provider is a `clavely` CNAME pointing to
-`agustin-gigena.github.io`, with the Cloudflare proxy off (DNS only). GitHub issues the
-HTTPS certificate after DNS resolves; then enable **Enforce HTTPS**. For another domain,
-update `public/CNAME`, DNS, the Pages setting, and the absolute URLs listed in the SEO
-section above.
+`agustin-gigena.github.io`, with the Cloudflare proxy off (DNS only). GitHub issues and
+approves the HTTPS certificate, and **Enforce HTTPS** is enabled. If DNS is configured
+after the custom domain is set, removing and re-adding the domain in Pages may be needed
+to trigger certificate issuance. For another domain, update `public/CNAME`, DNS, the
+Pages setting, and the absolute URLs listed in the SEO section above.
 
 If Pages is served from a branch instead of Actions, do **not** point it at `main`
 directly: the committed source needs a build. Either keep the Actions source or
