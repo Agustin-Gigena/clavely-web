@@ -261,7 +261,7 @@
       "4": "Los secretos respaldados por Bitwarden requieren autenticación del dueño y <code>BW_SESSION</code>; las claves con alcance no pueden resolverlos."
     },
     "callout": "Un agente al que se le permite ejecutar un comando con un secreto igual puede exfiltrarlo. La redacción atrapa valores repetidos en la salida; no es un sandbox.",
-    "note": "clavely es software pre-1.0 mantenido por una sola persona. Las correcciones de seguridad apuntan a la última versión. Lee el <a href=\"https://github.com/Agustin-Gigena/clavely/blob/main/THREAT-MODEL.md\" target=\"_blank\" rel=\"noopener noreferrer\">modelo de amenazas</a> antes de confiarle algo crítico.",
+    "note": "clavely es software pre-1.0. Las correcciones de seguridad apuntan a la última versión. Lee el <a href=\"https://github.com/Agustin-Gigena/clavely/blob/main/THREAT-MODEL.md\" target=\"_blank\" rel=\"noopener noreferrer\">modelo de amenazas</a> antes de confiarle algo crítico.",
     "linkModel": "Leer el modelo de amenazas",
     "linkReport": "Reportar una vulnerabilidad"
   },
@@ -289,7 +289,7 @@
     "q9": "¿Cómo funciona el acceso por MCP?",
     "a9": "Ejecuta <code>clavely mcp</code> como servidor stdio. Expone exactamente dos herramientas: <code>list_secrets</code> devuelve nombres y descripciones, y <code>run_command</code> ejecuta un comando con los secretos solicitados y devuelve stdout, stderr y el código de salida redactados. Sin una <code>CLAVELY_API_KEY</code> con alcance, el arranque requiere autenticación del dueño en <code>/dev/tty</code>. Si un secreto <code>ask</code> necesita aprobación y no hay terminal disponible, la herramienta devuelve un error.",
     "q10": "¿Bajo qué licencia está y qué tan estable es?",
-    "a10": "MIT. La versión actual es 0.6.6. El proyecto es pre-1.0 y lo mantiene una sola persona; las correcciones de seguridad apuntan a la última versión. Lee el <a href=\"https://github.com/Agustin-Gigena/clavely/blob/main/THREAT-MODEL.md\" target=\"_blank\" rel=\"noopener noreferrer\">modelo de amenazas</a> y el <a href=\"https://github.com/Agustin-Gigena/clavely/blob/main/CHANGELOG.md\" target=\"_blank\" rel=\"noopener noreferrer\">changelog</a>, y fija versiones para uso crítico."
+    "a10": "MIT. La versión actual es 0.6.6. El proyecto es pre-1.0; las correcciones de seguridad apuntan a la última versión. Lee el <a href=\"https://github.com/Agustin-Gigena/clavely/blob/main/THREAT-MODEL.md\" target=\"_blank\" rel=\"noopener noreferrer\">modelo de amenazas</a> y el <a href=\"https://github.com/Agustin-Gigena/clavely/blob/main/CHANGELOG.md\" target=\"_blank\" rel=\"noopener noreferrer\">changelog</a>, y fija versiones para uso crítico."
   },
   "footer": {
     "tagline": "Un broker local de secretos para agentes de código. Los valores quedan contigo; los agentes reciben nombres y salida redactada.",
