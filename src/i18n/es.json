@@ -1,0 +1,317 @@
+{
+  "meta": {
+    "title": "clavely — tus agentes usan secretos, nunca los leen",
+    "description": "clavely es un broker local de secretos, de código abierto, para agentes de código. Guarda tus API keys cifradas o referenciadas desde Bitwarden, las inyecta con clavely run y las redacta de la salida.",
+    "ogTitle": "clavely — tus agentes usan secretos, nunca los leen",
+    "ogDescription": "Un broker local de secretos, de código abierto, para agentes de código. Los valores quedan cifrados en tu máquina y nunca entran en el contexto del modelo.",
+    "ogLocale": "es_ES",
+    "ogLocaleAlternate": "en_US",
+    "imageAlt": "clavely — un broker local de secretos para agentes de código"
+  },
+  "brand": {
+    "home": "clavely — volver arriba"
+  },
+  "nav": {
+    "label": "Navegación principal",
+    "why": "Por qué un broker",
+    "features": "Funciones",
+    "demo": "Demo",
+    "console": "Consola",
+    "install": "Instalar",
+    "security": "Seguridad",
+    "faq": "Preguntas frecuentes",
+    "github": "GitHub",
+    "githubLabel": "clavely en GitHub (se abre en una pestaña nueva)"
+  },
+  "lang": {
+    "label": "Idioma",
+    "en": "English — cambiar a inglés",
+    "es": "Español — cambiar a español"
+  },
+  "ui": {
+    "skip": "Saltar al contenido",
+    "copy": "Copiar",
+    "copyInstall": "Copiar comando de instalación",
+    "copyQuickstart": "Copiar comandos de inicio rápido",
+    "copySkill": "Copiar comandos de instalación de la skill",
+    "copyMcp": "Copiar configuración de MCP",
+    "demo": "Demo"
+  },
+  "trust": {
+    "1": "CLI en Rust",
+    "2": "MCP por stdio",
+    "3": "XChaCha20-Poly1305",
+    "4": "Claves con alcance X25519",
+    "5": "Clave maestra en el llavero del SO",
+    "6": "MIT · código abierto"
+  },
+  "hero": {
+    "eyebrow": "Broker local de secretos para agentes de código",
+    "titleA": "Tus agentes usan secretos.",
+    "titleB": "Nunca los leen.",
+    "lead": "clavely cifra tus API keys en tu máquina, se las entrega a los comandos que ejecutan tus agentes de código y las borra de todo lo que vuelve. Los agentes trabajan con nombres. Los valores quedan contigo.",
+    "installLabel": "Instalar con npm",
+    "ctaGithub": "Ver el código fuente",
+    "ctaDocs": "Leer la guía de usuario",
+    "termLabel": "Sesión de terminal ilustrativa de clavely con valores falsos",
+    "termFoot": "El valor nunca llega al contexto del agente",
+    "termNote": "Sesión ilustrativa. Los valores y la salida de la herramienta son falsos."
+  },
+  "why": {
+    "eyebrow": "La brecha",
+    "title": "Tu agente necesita la clave.<br /><span class=\"dim\">No necesita verla.</span>",
+    "intro": "Pegar una clave en un prompt, un archivo <code>.env</code> o la configuración de un agente la deja donde vaya ese contexto: transcripciones, logs, stack traces, la siguiente llamada a una herramienta. clavely mantiene el valor de tu lado del intercambio y hace que el acceso sea acotado y visible.",
+    "p1": {
+      "title": "Los nombres son públicos. Los valores, no.",
+      "text": "<code>clavely list</code> devuelve un nombre y una descripción. No hay comando, flag, ruta HTTP ni herramienta MCP que devuelva un valor local."
+    },
+    "p2": {
+      "title": "El alcance es una capacidad.",
+      "text": "Una clave con alcance solo puede descifrar los secretos locales que se le otorgaron. Los permisos de carpeta cubren descendientes y secretos que agregues después, y cada permiso se aplica cuando se ejecuta el comando."
+    },
+    "p3": {
+      "title": "La salida se filtra, no se confía.",
+      "text": "La salida estándar y de error del proceso hijo pasan por el redactor antes de llegar a ti o al agente. Cada valor inyectado se reemplaza por <code>[redacted:NAME]</code>."
+    },
+    "p4": {
+      "title": "El dueño sigue en el circuito.",
+      "text": "Los secretos usan <code>ask</code> por defecto en <code>/dev/tty</code>. «Recordar» ata el permiso a la raíz del proyecto, al nombre del secreto y a una huella del comando exacto: si cambia el comando, vuelve a preguntar."
+    },
+    "pathTitle": "La ruta de la petición",
+    "pathBadge": "solo nombres",
+    "pipe1": {
+      "tag": "agente",
+      "text": "El agente pide un secreto por nombre."
+    },
+    "pipe2": {
+      "tag": "clavely",
+      "text": "El broker verifica la aprobación y el alcance en esta máquina, y luego resuelve el valor."
+    },
+    "pipe3": {
+      "tag": "proceso hijo",
+      "text": "El valor entra en el entorno del proceso hijo. No se inyecta nada más y <code>CLAVELY_API_KEY</code> se elimina."
+    },
+    "pipe4": {
+      "tag": "redactor",
+      "text": "La salida estándar y de error se reescriben antes de que alguien las vea."
+    },
+    "pathFoot": "Valor: bóveda → clavely → entorno del hijo.<br />Agente: nombres que entran, salida redactada que sale."
+  },
+  "features": {
+    "eyebrow": "Dentro del broker",
+    "title": "Poca superficie.<br /><span class=\"dim\">Límites estrictos.</span>",
+    "intro": "Cada parte de clavely existe para mantener una promesa: los valores quedan fuera del contexto del agente y el acceso queda acotado a lo que el dueño otorgó."
+  },
+  "feat": {
+    "vault": {
+      "title": "Bóveda cifrada, en tu máquina",
+      "text": "Los valores locales se sellan con XChaCha20-Poly1305 bajo una clave de datos aleatoria de 256 bits por secreto. La clave maestra que envuelve esas claves de datos vive en el llavero de tu sistema operativo, nunca en <code>vault.db</code>. Una base de datos copiada por sí sola solo entrega texto cifrado.",
+      "d1": "guarda la clave maestra que envuelve cada clave de datos",
+      "d2": "conserva una clave de datos envuelta por secreto",
+      "d3": "sella cada valor con su propia clave"
+    },
+    "write": {
+      "title": "Valores de solo escritura",
+      "text": "Los valores entran por un prompt oculto o por stdin, nunca por argv. La CLI, la API local y el servidor MCP pueden crear o reemplazar un valor, pero nunca devolverlo. Listar te da un nombre y una descripción."
+    },
+    "keys": {
+      "title": "Las claves son capacidades con alcance",
+      "text": "Un token <code>clv_…</code> contiene un par de claves X25519. La bóveda guarda solo su hash SHA-256 y su clave pública, envuelve las claves de datos otorgadas con esa clave pública y nunca conserva el token en claro. Una clave de agente filtrada solo descifra lo que tiene otorgado."
+    },
+    "folders": {
+      "title": "Permisos de carpeta siempre al día",
+      "text": "Otorga una carpeta en lugar de listar secretos uno por uno. El permiso incluye cada descendiente y todo lo que agregues después; mover, otorgar, revocar o rotar reconcilia las claves envueltas."
+    },
+    "redact": {
+      "title": "Redacción a la salida",
+      "text": "Cada byte de la salida estándar y de error del proceso hijo se escanea buscando los valores inyectados antes de que llegue a ti, a un agente o a una respuesta MCP. Cada coincidencia se convierte en <code>[redacted:NAME]</code>."
+    },
+    "approval": {
+      "title": "Aprobaciones que recuerdan con cuidado",
+      "text": "La aprobación es <code>ask</code> por defecto y ocurre en <code>/dev/tty</code>. «Recordar» ata el permiso a la raíz del proyecto, al secreto y a una huella SHA-256 del comando exacto. ¿Sin terminal y sin permiso? La petición se deniega."
+    },
+    "history": {
+      "title": "Historial sin los secretos",
+      "text": "El historial de uso, solo para el dueño, registra cuándo se usó un secreto y si quien lo usó fue el dueño o una API key con nombre. Los valores y los tokens en claro nunca aparecen."
+    },
+    "surfaces": {
+      "title": "Una bóveda, tres superficies",
+      "text": "Una CLI en Rust, una consola de dueño embebida en el binario y servida solo en <code>127.0.0.1</code>, y un servidor MCP por stdio con exactamente dos herramientas: <code>list_secrets</code> y <code>run_command</code>."
+    }
+  },
+  "bw": {
+    "eyebrow": "También incluido",
+    "title": "Trae tu propia bóveda: referencias a Bitwarden",
+    "text": "Elige almacenamiento <code>both</code> y conserva una referencia viva en lugar de una copia local. clavely guarda <code>bw:item[/field]</code> y la resuelve desde Bitwarden en cada ejecución, así que rotar el ítem tiene efecto de inmediato. Los secretos respaldados por Bitwarden requieren autenticación del dueño y <code>BW_SESSION</code>; las claves con alcance no pueden resolverlos.",
+    "link": "Leer la sección de Bitwarden",
+    "note": "La rotación en Bitwarden se toma en la siguiente ejecución.<br />El campo por defecto es <code>password</code>."
+  },
+  "demo": {
+    "eyebrow": "Demo de terminal",
+    "title": "Todo el contrato,<br /><span class=\"dim\">en cuatro sesiones.</span>",
+    "intro": "Comandos reales de la documentación. Los valores y parte de la salida de la herramienta son ficticios para la demo; el prompt de aprobación, el marcador de redacción y los comandos son los que clavely usa de verdad.",
+    "tablistLabel": "Escenarios de la demo",
+    "tab1": "Pedir y aprobar",
+    "tab1desc": "Un secreto <code>ask</code> en <code>/dev/tty</code>.",
+    "tab2": "Usar una clave con alcance",
+    "tab2desc": "Listar y ejecutar solo lo que se le otorgó a la clave.",
+    "tab3": "Ver la redacción",
+    "tab3desc": "Lo que recibe el agente cuando un comando imprime el valor.",
+    "tab4": "Conectarse por MCP",
+    "tab4desc": "Dos herramientas por stdio, sin forma de leer un valor.",
+    "p1": {
+      "note": "# salida ilustrativa de la herramienta — los valores son falsos"
+    },
+    "p2": {
+      "note1": "# se muestra una vez; solo se guardan su hash y su clave pública",
+      "note2": "# todo lo que quede fuera del permiso falla antes de descifrar"
+    },
+    "p3": {
+      "note": "# el valor se inyecta y luego se elimina de la salida"
+    },
+    "p4": {
+      "note1": "# configuración del cliente MCP",
+      "note2": "# toda la superficie MCP"
+    },
+    "footnote": "Valores falsos; la ruta del proyecto y la salida de la herramienta son ilustrativas. La salida de los comandos y los prompts de aprobación se muestran tal como los imprime la CLI."
+  },
+  "console": {
+    "eyebrow": "Consola del dueño",
+    "title": "Una consola que nunca<br /><span class=\"dim\">sale de 127.0.0.1.</span>",
+    "lead": "<code>clavely ui</code> inicia la consola del dueño desde el mismo binario. Te autentica en <code>/dev/tty</code> antes de enlazar el servidor y luego sirve una página solo de loopback para secretos, carpetas, claves e historial.",
+    "b1": {
+      "title": "Solo loopback.",
+      "text": "El servidor se enlaza a <code>127.0.0.1</code> (puerto 8787 por defecto) después de autenticar al dueño y rechaza peticiones con un encabezado <code>Host</code> inesperado."
+    },
+    "b2": {
+      "title": "Los agentes no pueden entrar.",
+      "text": "La variable <code>CLAVELY_API_KEY</code> se ignora para acceder a la UI. El navegador inicia sesión con la contraseña del dueño y obtiene un token de sesión en memoria, no una cookie."
+    },
+    "b3": {
+      "title": "Solo escritura por diseño.",
+      "text": "Crea y reemplaza valores locales o referencias a Bitwarden. Ningún endpoint devuelve un valor local; los tokens de API key se muestran una vez y el navegador no los guarda."
+    },
+    "b4": {
+      "title": "Un solo lugar para toda la bóveda.",
+      "text": "Carpetas, políticas de aprobación, API keys con alcance e historial de uso solo para el dueño."
+    },
+    "cmdHint": "--port 9090 · --no-open",
+    "caption": "Consola del dueño con datos de demo. Los valores locales nunca se muestran.",
+    "alt": "Captura de pantalla de la vista general de la consola del dueño de clavely con secretos, carpetas, API keys y uso reciente de demo."
+  },
+  "install": {
+    "eyebrow": "Instalar",
+    "title": "De cero a una bóveda sellada<br /><span class=\"dim\">en tres comandos.</span>",
+    "intro": "El paquete npm incluye binarios precompilados para Linux, macOS y Windows. La CLI es un único binario en Rust; Node.js 18+ solo se necesita para el lanzador de npm.",
+    "commandLabel": "Instalar globalmente con npm",
+    "req1": "Node.js 18+ para el lanzador de npm",
+    "req2": "Un llavero del sistema operativo: Secret Service en Linux, Keychain en macOS, Credential Manager en Windows",
+    "req3": "Binarios precompilados: Linux x64/arm64, macOS x64/arm64, Windows x64",
+    "req4": "Opcional: la CLI <code>bw</code> para referencias respaldadas por Bitwarden",
+    "linkNpm": "Paquete en npm",
+    "linkReleases": "Tarballs de release",
+    "linkGuide": "Notas de instalación",
+    "step1": {
+      "title": "Crea la bóveda",
+      "text": "<code>clavely init</code> pregunta el almacenamiento (local, bitwarden o both), la política de aprobación por defecto y una contraseña de dueño de al menos 12 caracteres, escrita dos veces."
+    },
+    "step2": {
+      "title": "Guarda un secreto",
+      "text": "Pásalo por stdin o escríbelo en el prompt oculto. Los valores nunca van en argv, así que no quedan en el historial del shell ni en la lista de procesos."
+    },
+    "step3": {
+      "title": "Ejecuta con él",
+      "text": "Inyecta el secreto como variable de entorno y recupera el código de salida del proceso hijo. La salida se redacta al volver."
+    },
+    "quickEyebrow": "Inicio rápido para copiar y pegar",
+    "quickTitle": "Instalar, inicializar, guardar, ejecutar",
+    "quickNote": "<code>clavely init</code> necesita una terminal interactiva para la contraseña del dueño. El código de salida del último comando es el del proceso hijo.",
+    "skill": {
+      "eyebrow": "Skill de agente",
+      "title": "Enséñale las reglas a tu agente",
+      "text": "La skill incluida le indica al agente que liste nombres, use <code>clavely run --with</code>, nunca intente leer valores y se detenga ante el código de salida 3. Instálala en el directorio de skills de tu harness:",
+      "note": "Ajusta la ruta según tu harness; por ejemplo, <code>~/.claude/skills</code>, <code>~/.codex/skills</code> o <code>~/.qwen/skills</code>. También hay un <a href=\"https://github.com/Agustin-Gigena/clavely/blob/main/agent-install.md\" target=\"_blank\" rel=\"noopener noreferrer\">prompt de instalación para agentes</a> listo para pegar."
+    },
+    "mcp": {
+      "eyebrow": "Servidor MCP",
+      "title": "O conéctate por MCP",
+      "text": "<code>clavely mcp</code> es un servidor stdio con dos herramientas. Pásale una clave con alcance en la configuración del cliente:",
+      "note": "Ninguna herramienta puede leer un valor. Las aprobaciones <code>ask</code> siguen yendo a <code>/dev/tty</code>; cuando no hay terminal disponible, la herramienta devuelve un error. Consulta los <a href=\"https://github.com/Agustin-Gigena/clavely#mcp\" target=\"_blank\" rel=\"noopener noreferrer\">detalles de MCP</a>."
+    }
+  },
+  "security": {
+    "eyebrow": "Modelo de amenazas",
+    "title": "Lo que detiene.<br /><span class=\"dim\">Lo que no.</span>",
+    "intro": "clavely está diseñado para prevenir la exposición accidental y hacer cumplir un alcance controlado por el dueño. No es un sandbox, y el modelo de amenazas lo dice con todas las letras.",
+    "in": {
+      "badge": "En alcance",
+      "title": "Lo que clavely está diseñado para evitar",
+      "1": "Que los valores lleguen al contexto del modelo, a los logs o a la salida de comandos a través de la CLI, la consola web o las respuestas MCP de clavely.",
+      "2": "Que se use un secreto <code>ask</code> sin aprobación, o que se reutilice una aprobación para otro proyecto, otro secreto u otro comando.",
+      "3": "Leer valores de un <code>vault.db</code> copiado sin la clave maestra del llavero del sistema operativo ni una clave de capacidad válida.",
+      "4": "Que una API key con alcance liste, descifre o ejecute secretos locales fuera de sus permisos, incluso después de que cambien los permisos, haya movimientos o rotaciones.",
+      "5": "Que se manipule la metadata de autorización: políticas, permisos, filas de claves, wraps y metadata de secretos se autentican con un MAC HMAC-SHA256 y se verifican en modo fail-closed al abrir como dueño."
+    },
+    "out": {
+      "badge": "Fuera de alcance",
+      "title": "Lo que no hace",
+      "1": "Un proceso que ya puede ejecutarse con un valor puede codificarlo, enviarlo por la red, escribirlo en un archivo o leer <code>/proc/&lt;pid&gt;/environ</code> como el mismo usuario.",
+      "2": "El acceso de root, una cuenta del sistema comprometida o el acceso al llavero del SO quedan fuera del modelo. Una clave con alcance filtrada puede descifrar exactamente los secretos locales que tiene otorgados.",
+      "3": "La metadata de la bóveda —nombres, descripciones, carpetas, permisos, claves envueltas e historial de uso— está en texto plano en <code>vault.db</code>. Los valores están cifrados y los tokens de API key en claro nunca se guardan.",
+      "4": "Los secretos respaldados por Bitwarden requieren autenticación del dueño y <code>BW_SESSION</code>; las claves con alcance no pueden resolverlos."
+    },
+    "callout": "Un agente al que se le permite ejecutar un comando con un secreto igual puede exfiltrarlo. La redacción atrapa valores repetidos en la salida; no es un sandbox.",
+    "note": "clavely es software pre-1.0 mantenido por una sola persona. Las correcciones de seguridad apuntan a la última versión. Lee el <a href=\"https://github.com/Agustin-Gigena/clavely/blob/main/THREAT-MODEL.md\" target=\"_blank\" rel=\"noopener noreferrer\">modelo de amenazas</a> antes de confiarle algo crítico.",
+    "linkModel": "Leer el modelo de amenazas",
+    "linkReport": "Reportar una vulnerabilidad"
+  },
+  "faq": {
+    "eyebrow": "Preguntas",
+    "title": "Preguntas,<br /><span class=\"dim\">respondidas sin vueltas.</span>",
+    "intro": "Qué es clavely, qué no es y qué esperar antes de apuntarle un agente.",
+    "more": "¿Otra duda? Abre un issue",
+    "q1": "¿Qué es exactamente clavely?",
+    "a1": "Un broker local de secretos para agentes de código. Combina una CLI en Rust, una consola de dueño solo de loopback y un servidor MCP por stdio alrededor de una bóveda cifrada. Los agentes piden secretos por nombre; clavely verifica la aprobación y el alcance, inyecta los valores en el entorno del proceso hijo y los redacta de la salida.",
+    "q2": "¿Es un gestor de contraseñas?",
+    "a2": "No. No está pensado para navegar ni copiar valores, y toda superficie de clavely trata los valores como de solo escritura. Usa Bitwarden (o tu gestor de contraseñas preferido) como fuente de verdad y referencia ítems desde clavely, o guarda valores localmente si nunca necesitas recuperarlos.",
+    "q3": "¿Mis agentes llegan a ver los valores?",
+    "a3": "No a través de clavely: ningún comando de la CLI, endpoint HTTP o herramienta MCP devuelve un valor local, y <code>list</code> solo devuelve nombres y descripciones. Un proceso al que se le permite ejecutar un comando con un secreto sí recibe el valor en su entorno, así que el límite real es lo que ese proceso haga después; mira <a href=\"#security\">seguridad</a>.",
+    "q4": "¿Qué agentes pueden usarlo?",
+    "a4": "Cualquier harness que pueda ejecutar comandos de shell puede usar la CLI. Los clientes MCP pueden conectarse a <code>clavely mcp</code> por stdio, y la skill incluida (<code>clavely skill</code>) le enseña al agente las reglas de uso seguro.",
+    "q5": "¿Dónde se guarda la bóveda? ¿Puedo usar Bitwarden?",
+    "a5": "La bóveda es <code>vault.db</code> en el directorio de configuración de clavely (<code>~/.config/clavely</code> en Linux por defecto; define <code>CLAVELY_HOME</code> para cambiarlo). La clave maestra vive en el llavero del sistema operativo. Con almacenamiento <code>both</code>, un secreto puede ser en cambio una referencia viva <code>bw:item[/field]</code> que se resuelve desde Bitwarden en cada ejecución.",
+    "q6": "¿Y si pierdo el llavero del sistema operativo o la contraseña del dueño?",
+    "a6": "La versión 0.6.6 no tiene respaldo por frase de contraseña. La clave maestra vive en el llavero del sistema operativo y la contraseña del dueño solo desbloquea los comandos de dueño; si la entrada del llavero desaparece, los valores locales no se pueden descifrar. Respalda la entrada del llavero y <code>vault.db</code> juntos, y guarda copias offline.",
+    "q7": "¿La redacción es un sandbox?",
+    "a7": "No. La redacción elimina los valores inyectados de la salida del proceso hijo que pasa por clavely. Un proceso al que se le permite ejecutar con un secreto puede codificarlo, transformarlo o enviarlo a algún lugar antes de que se escanee la salida. clavely está diseñado para evitar filtraciones accidentales y hacer cumplir el alcance, no para contener código hostil.",
+    "q8": "¿clavely necesita un servidor o conexión a internet?",
+    "a8": "No. Se ejecuta como tu usuario local del sistema operativo. El único listener de red es la consola del dueño en <code>127.0.0.1</code>, y MCP funciona por stdio. Instalarlo requiere npm o una descarga de release; los secretos respaldados por Bitwarden necesitan la CLI <code>bw</code> y una sesión desbloqueada.",
+    "q9": "¿Cómo funciona el acceso por MCP?",
+    "a9": "Ejecuta <code>clavely mcp</code> como servidor stdio. Expone exactamente dos herramientas: <code>list_secrets</code> devuelve nombres y descripciones, y <code>run_command</code> ejecuta un comando con los secretos solicitados y devuelve stdout, stderr y el código de salida redactados. Sin una <code>CLAVELY_API_KEY</code> con alcance, el arranque requiere autenticación del dueño en <code>/dev/tty</code>. Si un secreto <code>ask</code> necesita aprobación y no hay terminal disponible, la herramienta devuelve un error.",
+    "q10": "¿Bajo qué licencia está y qué tan estable es?",
+    "a10": "MIT. La versión actual es 0.6.6. El proyecto es pre-1.0 y lo mantiene una sola persona; las correcciones de seguridad apuntan a la última versión. Lee el <a href=\"https://github.com/Agustin-Gigena/clavely/blob/main/THREAT-MODEL.md\" target=\"_blank\" rel=\"noopener noreferrer\">modelo de amenazas</a> y el <a href=\"https://github.com/Agustin-Gigena/clavely/blob/main/CHANGELOG.md\" target=\"_blank\" rel=\"noopener noreferrer\">changelog</a>, y fija versiones para uso crítico."
+  },
+  "footer": {
+    "tagline": "Un broker local de secretos para agentes de código. Los valores quedan contigo; los agentes reciben nombres y salida redactada.",
+    "navLabel": "Pie de página",
+    "colProject": "Proyecto",
+    "colDocs": "Documentación",
+    "colLegal": "Legal",
+    "github": "Repositorio en GitHub",
+    "releases": "Releases",
+    "npm": "Paquete npm",
+    "changelog": "Changelog",
+    "sponsor": "Patrocinar clavely",
+    "guide": "Guía de usuario",
+    "install": "Notas de instalación",
+    "agent": "Instalación para agentes",
+    "threatModel": "Modelo de amenazas",
+    "security": "Política de seguridad",
+    "license": "Licencia MIT",
+    "fontLicense": "Licencias de fuentes (OFL 1.1)",
+    "brandAssets": "Recursos de marca",
+    "statusOpen": "código abierto",
+    "copyright": "© 2026 Agustin Gigena. clavely se publica bajo la Licencia MIT.",
+    "meta": "Sin trackers ni CDN. Las fuentes se sirven desde este sitio."
+  }
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agustin-gigena.github.io/clavely-web/sitemap.xml
