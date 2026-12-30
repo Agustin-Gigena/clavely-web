@@ -81,10 +81,21 @@ NOTICE.md                   Font, brand, screenshot and trademark attributions
 
 ## SEO and language behavior
 
-- Default `<html lang="en">`; the toggle sets `lang`/`data-lang`, the title, description,
-  Open Graph/Twitter meta tags, `localStorage["clavely:lang"]` and a `?lang=es` query
-  parameter (removed when switching back to English). Spanish is also available on first
-  load via `?lang=es`.
+- Language resolution priority: `?lang=es|en` > a manual choice saved in
+  `localStorage["clavely:lang"]` > the browser languages (`navigator.languages` in order,
+  then `navigator.language`) > English. Any `es` / `es-*` tag selects Spanish and any
+  `en` / `en-*` tag selects English (so `es-AR`, `es-419`, `en-US` all match); the first
+  supported language wins. If none match, English is used.
+- Only the manual toggle writes `localStorage`; an auto-detected language is never saved,
+  so a later browser-language change is picked up on the next visit while there is no
+  manual preference. The toggle sets `lang`/`data-lang`, the title, description, Open
+  Graph/Twitter meta tags, `localStorage["clavely:lang"]`, and a `?lang=es` query parameter
+  (removed when switching back to English). `?lang=` works on first load and always takes
+  priority.
+- To avoid a flash of English source copy on Spanish browsers, the inline head script
+  resolves the language before first paint and adds `html.i18n-pending`, which hides the
+  body until `src/main.ts` applies the Spanish strings. No translations are duplicated;
+  a 2-second fallback reveals the English page if the module fails to load.
 - The title, meta description, canonical URL, Open Graph, Twitter card, favicon and
   `robots.txt` / `sitemap.xml` are included. `og.png` is referenced with an absolute URL
   because social scrapers require one.
@@ -167,8 +178,9 @@ npm run screenshots   # browser checks + screenshots in .screenshots/
 ## Known limitations
 
 - The language switch is client-side. English is the only language in the static HTML;
-  Spanish is applied by JavaScript and is linked via `?lang=es`, so a crawler that does
-  not execute JavaScript will index English only. There is no separate Spanish URL.
+  Spanish is applied by JavaScript and is selected from the browser language or via
+  `?lang=es`, so a crawler that does not execute JavaScript will index English only.
+  There is no separate Spanish URL.
 - Dark theme only (no light-mode variant).
 - The site is one page; there is no blog, changelog rendering or CMS.
 - The owner console image and the terminal demos are illustrative; values, tool output

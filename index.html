@@ -40,20 +40,66 @@
     <meta name="twitter:image:alt" content="clavely — a local secret broker for coding agents" />
 
     <script>
-      // Apply the saved/requested language before first paint to avoid a heading flash.
+      // Resolve the language before first paint: ?lang= > saved manual choice >
+      // browser languages > English. Keep this priority in sync with
+      // initialLang()/browserLanguage() in src/main.ts.
       (function () {
         var root = document.documentElement;
         root.classList.add('js');
+        var lang = null;
+
         try {
           var q = new URLSearchParams(location.search).get('lang');
-          var stored = localStorage.getItem('clavely:lang');
-          var lang = q === 'es' || q === 'en' ? q : stored;
-          if (lang === 'es') {
-            root.lang = 'es';
-            root.dataset.lang = 'es';
-          }
+          if (q === 'es' || q === 'en') lang = q;
         } catch (e) {
-          /* storage or URL APIs unavailable; English is the default */
+          /* URL APIs unavailable; continue */
+        }
+
+        if (lang === null) {
+          try {
+            var stored = localStorage.getItem('clavely:lang');
+            if (stored === 'es' || stored === 'en') lang = stored;
+          } catch (e) {
+            /* storage unavailable; continue */
+          }
+        }
+
+        if (lang === null) {
+          var languages = [];
+          try {
+            languages =
+              navigator.languages && navigator.languages.length
+                ? navigator.languages
+                : navigator.language
+                  ? [navigator.language]
+                  : [];
+          } catch (e) {
+            /* navigator languages unavailable; fall back to English */
+          }
+          for (var i = 0; i < languages.length; i++) {
+            var primary = String(languages[i]).toLowerCase().split(/[-_]/)[0];
+            if (primary === 'es' || primary === 'en') {
+              lang = primary;
+              break;
+            }
+          }
+          if (lang === null) lang = 'en';
+        }
+
+        root.lang = lang;
+        root.dataset.lang = lang;
+
+        if (lang === 'es') {
+          // The static HTML is English. Hide it until main.ts applies the Spanish
+          // strings, then reveal the page; the timer is a safety net for a failed module.
+          root.classList.add('i18n-pending');
+          window.setTimeout(function () {
+            if (root.classList.contains('i18n-pending')) {
+              root.classList.remove('i18n-pending');
+              root.lang = 'en';
+              root.dataset.lang = 'en';
+            }
+          }, 2000);
         }
       })();
     </script>

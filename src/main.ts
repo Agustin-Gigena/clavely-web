@@ -28,16 +28,36 @@ const UI = {
   },
 } as const;
 
+function browserLanguage(): Lang | null {
+  // navigator.languages is ordered by preference; fall back to navigator.language.
+  const languages: readonly string[] =
+    Array.isArray(navigator.languages) && navigator.languages.length > 0
+      ? navigator.languages
+      : navigator.language
+        ? [navigator.language]
+        : [];
+
+  for (const language of languages) {
+    const primary = language.toLowerCase().split(/[-_]/)[0];
+    if (primary === 'es' || primary === 'en') return primary;
+  }
+  return null;
+}
+
 function initialLang(): Lang {
+  // Priority: explicit ?lang= > saved manual choice > browser languages > English.
+  // Auto-detection is intentionally not persisted; only the toggle writes storage.
   const param = new URLSearchParams(window.location.search).get('lang');
   if (param === 'es' || param === 'en') return param;
+
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (stored === 'es' || stored === 'en') return stored;
   } catch {
     /* storage can be unavailable (private mode, file://); fall through */
   }
-  return 'en';
+
+  return browserLanguage() ?? 'en';
 }
 
 let lang: Lang = initialLang();
@@ -319,6 +339,9 @@ function applyLanguage(next: Lang, options: { persist: boolean; updateUrl: boole
       /* history API unavailable; language still applies */
     }
   }
+
+  // The inline head script hides the page while waiting for Spanish strings.
+  document.documentElement.classList.remove('i18n-pending');
 
   if (missingKeys.size > 0) {
     console.warn('[clavely] Missing Spanish strings:', [...missingKeys].join(', '));
